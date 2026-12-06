@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #050b16;
+  --bg-surface: #0a1628;
+  --bg-elevated: #0f213d;
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --accent-teal: #14b8a6;
+  --accent-cyan: #22d3ee;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-primary);
+    color: #f8fafc;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  *:focus-visible {
+    outline: 2px solid #22d3ee;
+    outline-offset: 2px;
+  }
+}
+
+.panel-surface {
+  background: linear-gradient(180deg, rgba(15, 33, 61, 0.78) 0%, rgba(10, 22, 40, 0.92) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow: 0 10px 30px -12px rgba(2, 6, 23, 0.75);
+}
+
+.panel-card-hover {
+  transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+}
+
+.panel-card-hover:hover {
+  border-color: rgba(45, 212, 191, 0.35);
+  box-shadow: 0 14px 34px -14px rgba(20, 184, 166, 0.22);
+}
+
+@keyframes gentleFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: gentleFadeIn 200ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .panel-surface {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    color: #0f172a !important;
+  }
+}
